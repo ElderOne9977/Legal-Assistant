@@ -1,0 +1,19 @@
+# Core Machine Learning & Deep Learning
+torch>=2.0.0
+transformers>=4.38.0
+datasets>=2.18.0
+accelerate>=0.28.0
+peft>=0.10.0
+bitsandbytes>=0.42.0
+
+# NLP & Embeddings
+sentencepiece
+sentence-transformers>=2.5.0
+faiss-cpu>=1.7.4
+
+# Data Processing
+numpy>=1.22.4
+pandas>=1.5.0
+
+# Web Interface
+gradio>=4.0.0
