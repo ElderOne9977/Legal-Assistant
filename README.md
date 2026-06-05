@@ -4,7 +4,7 @@ Dự án phát triển **Trợ lý Pháp lý Việt Nam** sử dụng kỹ thu�
 
 ---
 
-## 🚀 Tính Năng Nổi Bật
+## Tính Năng Nổi Bật
 
 1. **Fine-Tuning QLoRA**:
    - Sử dụng mô hình cơ bản thuộc dòng **Qwen2.5** (như `Qwen/Qwen2.5-0.5B-Instruct` hoặc `1.5B-Instruct`).
@@ -22,7 +22,7 @@ Dự án phát triển **Trợ lý Pháp lý Việt Nam** sử dụng kỹ thu�
 
 ---
 
-## 📁 Cấu Trúc Thư Mục
+## Cấu Trúc Thư Mục
 
 ```text
 ├── legal_assistant.ipynb      # Notebook chính huấn luyện model (QLoRA) & xây dựng pipeline RAG
@@ -38,10 +38,10 @@ Dự án phát triển **Trợ lý Pháp lý Việt Nam** sử dụng kỹ thu�
 
 ---
 
-## 🛠️ Hướng Dẫn Cài Đặt & Chạy local
+## Hướng Dẫn Cài Đặt & Chạy local
 
 ### 1. Cài đặt môi trường
-Đảm bảo bạn đã cài đặt Python (khuyên dùng phiên bản từ `3.10` đến `3.12`).
+Đảm bảo đã cài đặt Python (khuyên dùng phiên bản từ `3.10` đến `3.12`).
 
 Tạo môi trường ảo (Virtual Environment) và kích hoạt nó:
 ```bash
@@ -67,15 +67,9 @@ python main.py
 
 ---
 
-## 🏋️ Quy Trình Huấn Luyện (Fine-Tuning)
+## Quy Trình Huấn Luyện (Fine-Tuning)
 Mở file `legal_assistant.ipynb` bằng Jupyter Notebook hoặc tải lên Kaggle để thực hiện huấn luyện:
 1. **Chuẩn bị dữ liệu**: Đọc tập dữ liệu RAG-style từ định dạng `.jsonl` hoặc `.json`.
 2. **Tokenize & Mask**: Mã hóa dữ liệu huấn luyện và che (`mask = -100`) phần prompt đầu vào để chỉ học phần trả lời.
 3. **Training**: Cấu hình `BitsAndBytesConfig` để load model 4-bit, sau đó dùng `peft` thiết lập cấu hình LoRA và tiến hành huấn luyện qua Hugging Face `Trainer`.
 4. **Lưu trữ**: Lưu LoRA adapter và tokenizer đã train để nạp vào Gradio UI ở bước triển khai.
-
----
-
-## 📝 Lưu Ý
-- Do giới hạn kích thước file của Git, các tệp checkpoints lớn (`checkpoint-*`) và các file nén `.zip` của model đã được thiết lập tự động bỏ qua trong `.gitignore`.
-- Nếu triển khai trên máy chủ không hỗ trợ GPU, file `main.py` sẽ tự động chuyển sang chế độ suy luận bằng CPU (`float32`).
